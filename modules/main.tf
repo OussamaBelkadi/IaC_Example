@@ -10,3 +10,8 @@ terraform {
 provider "local" {
   # Configuration options
 }
+
+resource "local_file" "tf_localFile" {
+    filename= "${path.model}/output.txt"
+    content = "This is a local file created by Terraform."
+}
