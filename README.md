@@ -86,6 +86,98 @@ terraform version
 - Organize code into components
 - Enable code sharing across projects
 
+#### 7. **Terraform Plan**
+- Dry-run command that shows what changes will be made
+- Safe way to preview infrastructure changes before applying them
+- Creates an execution plan without modifying actual resources
+
+### Understanding `terraform plan`
+
+When you run `terraform plan`, Terraform performs the following operations:
+
+#### What Happens During `terraform plan`:
+
+1. **Configuration Parsing**
+   - Reads and validates all `.tf` files in the working directory
+   - Parses HCL syntax and checks for errors
+   - Loads variable values from tfvars files and command-line arguments
+
+2. **State Comparison**
+   - Reads the current state from the backend (local or remote)
+   - Compares desired configuration with actual infrastructure state
+   - Identifies what's new, what's being modified, and what needs deletion
+
+3. **Dependency Resolution**
+   - Analyzes resource dependencies (explicit and implicit)
+   - Determines the correct order for applying changes
+   - Validates that all referenced resources exist
+
+4. **Provider Initialization**
+   - Initializes provider plugins (AWS, Azure, GCP, etc.)
+   - Authenticates with cloud providers
+   - Prepares to query existing resources if needed
+
+5. **Change Detection**
+   - Identifies resource additions (green `+`)
+   - Identifies resource modifications (yellow `~`)
+   - Identifies resource deletions (red `-`)
+   - Shows specific attribute changes
+
+6. **Plan Output Generation**
+   - Creates an execution plan showing all proposed changes
+   - Calculates resource count changes
+   - Displays the plan on screen and can save to a file
+
+#### Example Output:
+
+```
+Terraform will perform the following actions:
+
+  # aws_s3_bucket.my_bucket will be created
+  + resource "aws_s3_bucket" "my_bucket" {
+      + bucket = "my-unique-bucket-name"
+      + id     = (known after apply)
+      + tags   = {
+          + "Environment" = "dev"
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+```
+
+#### Plan Symbols:
+- `+` (green) - Resource will be created
+- `~` (yellow) - Resource will be modified
+- `-` (red) - Resource will be destroyed
+- `(unknown after apply)` - Value determined after infrastructure is created
+
+#### Key Benefits:
+
+✓ **Safety First** - Preview changes before applying
+✓ **Review Gate** - Team can review and approve planned changes
+✓ **Cost Estimation** - Identify expensive resources before deployment
+✓ **Audit Trail** - Document what changes were planned
+✓ **CI/CD Integration** - Automated checks in pipeline
+
+#### Common Usage:
+
+```bash
+# Simple plan
+terraform plan
+
+# Save plan to file
+terraform plan -out=tfplan
+
+# Plan with specific variables
+terraform plan -var="instance_count=3"
+
+# Plan for specific resource
+terraform plan -target=aws_instance.web
+
+# Detailed output
+terraform plan -json > plan.json
+```
+
 ---
 
 ## Exercises
