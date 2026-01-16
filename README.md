@@ -127,7 +127,11 @@ data "aws_caller_identity" "current" {}
 ```bash
 terraform init
 ```
-
+- Terraform checks your configuration folder
+- Downloads providers plugin (local, AWS, Azure ...)
+- Sets up the backendis basically where Terraform stores the state file, which tracks what infrastructure exists. By default, Terraform stores this locally in a file called terraform.tfstate. But you can configure a remote backend like S3, Azure Blob, GCP Storage, or Terraform Cloud.
+- Initializes modules – If you’re using modules from the registry or other sources, Terraform downloads them.
+- Prepares the working directory – Essentially, it makes your folder ready for terraform plan and terraform apply.
 4. Preview changes:
 ```bash
 terraform plan
